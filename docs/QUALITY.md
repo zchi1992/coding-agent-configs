@@ -1,21 +1,21 @@
 # Quality Gates
 
-## 交付前检查
+## Pre-Delivery Checks
 
-- 目标范围与实际 diff 一致。
-- 格式、lint、类型检查和测试已按项目约定执行。
-- 文档、配置、示例和错误处理与实现保持一致。
-- 新增行为有最小必要的测试或可复现验证。
-- 没有秘密、临时文件、构建缓存或无关重命名。
-- 外部写入已确认结果，失败状态没有被包装成成功。
+- The actual diff matches the requested scope.
+- Formatting, linting, type checks, and tests have been run according to project conventions.
+- Documentation, configuration, examples, error handling, and implementation remain consistent.
+- New behavior has the smallest necessary test or reproducible verification.
+- No secrets, temporary files, build caches, or unrelated renames are included.
+- External writes have a confirmed result; failures are not presented as success.
 
-## 评审重点
+## Review Focus
 
-1. 正确性：正常路径、边界条件和失败路径。
-2. 安全性：权限、输入、日志、依赖和数据暴露。
-3. 可维护性：命名、复杂度、重复、兼容性和文档。
-4. 可运维性：诊断信息、回滚、迁移和部署说明。
+1. Correctness: normal paths, edge cases, and failure paths.
+2. Security: permissions, inputs, logs, dependencies, and data exposure.
+3. Maintainability: naming, complexity, duplication, compatibility, and documentation.
+4. Operability: diagnostics, rollback, migration, and deployment instructions.
 
-## 最终报告
+## Final Report
 
-至少包含：变更做了什么、验证运行了什么、验证结果是什么、已知限制是什么，以及用户需要采取的下一步。
+Include at least what changed, which verification was run, the verification result, known limitations, and the next action the user should take.
