@@ -1,29 +1,29 @@
 # Tooling Guidance
 
-## 选择顺序
+## Selection Order
 
-1. 任务专用 API 或连接器。
-2. 已授权的命令行工具。
-3. 浏览器交互，用于缺少 API 的站点操作或用户明确要求的页面操作。
-4. 最后才考虑低层次替代方案，并说明限制。
+1. Task-specific APIs or connectors.
+2. Authorized command-line tools.
+3. Browser interaction for sites without the required API or when the user explicitly requests page interaction.
+4. Lower-level alternatives only as a last resort, with the limitation explained.
 
-## 并行化
+## Parallelization
 
-- 可以并行：独立的只读查询、不同文件的静态检查、互不影响的构建准备。
-- 不应并行：同一路径写入、依赖前一步输出的 API 调用、共享分支或引用的更新。
-- 并行结果必须分别核对，不能以部分成功推断整体成功。
+- Safe to parallelize: independent read-only queries, static checks against different files, and unrelated build preparation.
+- Do not parallelize: writes to the same path, API calls that depend on earlier output, or updates to a shared branch or reference.
+- Verify parallel results separately; partial success must not be treated as overall success.
 
-## 命令执行
+## Command Execution
 
-- 先用只读命令确认目标，再执行写命令。
-- 命令参数避免包含秘密；长输出重定向到临时文件并在交付前检查。
-- 不使用宽泛的递归删除、强制重置或未验证的 glob。
-- 记录关键命令的目的和验证结论，而非堆砌完整终端日志。
+- Confirm the target with a read-only command before running a write command.
+- Keep secrets out of command arguments; redirect long output to a temporary file and inspect it before handoff.
+- Do not use broad recursive deletion, forced resets, or unverified globs.
+- Record the purpose and verification result of important commands rather than dumping complete terminal logs.
 
-## 证据等级
+## Evidence Levels
 
-- 强证据：目标系统的成功响应、提交 SHA、部署 ID、测试报告或可复现命令结果。
-- 中证据：文件 diff、仓库状态、页面可见成功提示。
-- 弱证据：命令已发出、页面曾打开、没有立即报错。
+- Strong evidence: a successful response from the target system, a commit SHA, a deployment ID, a test report, or a reproducible command result.
+- Medium evidence: a file diff, repository status, or a visible success message on a page.
+- Weak evidence: a command was issued, a page was opened, or no immediate error appeared.
 
-交付时优先引用强证据；只有弱证据时必须明确说明不确定性。
+Prefer strong evidence in the handoff. When only weak evidence exists, state the uncertainty explicitly.
