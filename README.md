@@ -11,13 +11,14 @@ Global configuration documents for cloud agents.
 - [`docs/TOOLING.md`](docs/TOOLING.md): tool selection, parallelization, and evidence requirements.
 - [`docs/SECURITY.md`](docs/SECURITY.md): secrets, permissions, external side effects, and sensitive data.
 - [`docs/QUALITY.md`](docs/QUALITY.md): testing, review, maintainability, and delivery gates.
+- [`docs/SDLC.md`](docs/SDLC.md): branch, PR, CI, review, and human merge policy.
 - [`templates/PLAN.md`](templates/PLAN.md): a reusable task-plan template.
 
 ## Usage
 
 Use this repository as the global reference configuration for cloud agents. Project-local `AGENTS.md` files, user instructions, and platform rules may add stricter requirements but must not weaken higher-priority safety rules.
 
-At the start of a task, read `AGENTS.md` and `.agent/PLANS.md`. Read the relevant documents in `docs/` when the task requires them.
+At the start of a task, read `AGENTS.md`. Read `.agent/PLANS.md` before complex features or significant refactors. Read `docs/SDLC.md` before changing a GitHub repository and other documents in `docs/` when the task requires them. This repository must be made available to the agent through an authorized cloud setup or copied project instructions; merely granting GitHub access does not automatically load its files.
 
 ## Design Principles
 
