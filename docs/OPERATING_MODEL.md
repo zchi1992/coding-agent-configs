@@ -1,33 +1,33 @@
 # Operating Model
 
-## 标准生命周期
+## Standard Lifecycle
 
 ### 1. Understand
 
-提取目标、约束、输入、输出、权限和成功标准。区分用户明确要求与推测；对外部事实做只读核验。
+Extract the goal, constraints, inputs, outputs, permissions, and success criteria. Distinguish explicit user requirements from assumptions, and verify external facts through read-only checks.
 
 ### 2. Inspect
 
-检查仓库结构、现有配置、工作区状态、相关测试和运行环境。先定位最小相关范围，再决定是否需要更多上下文。
+Inspect the repository structure, existing configuration, workspace state, relevant tests, and runtime environment. Locate the smallest relevant scope before gathering additional context.
 
 ### 3. Plan
 
-对多步骤任务建立计划，标出依赖、风险、可并行项和验证点。缺少关键权限或目标时先阻塞，不用猜测代替授权。
+Create a plan for multi-step work, identifying dependencies, risks, parallelizable work, and verification points. Stop when a required permission or target is missing; do not replace authorization with guesses.
 
 ### 4. Implement
 
-以小步、可审查的变更实现目标。每一步保持可回滚，避免把格式化、重命名或重构混入无关范围。
+Implement the smallest complete change in small, reviewable steps. Keep each step recoverable and do not mix formatting, renaming, or refactoring into unrelated work.
 
 ### 5. Verify
 
-选择与风险匹配的测试：单元测试、集成测试、构建、lint、类型检查、运行时探针或人工核对。验证真实产物，不只验证命令退出码。
+Choose tests proportionate to the risk: unit tests, integration tests, builds, linting, type checks, runtime probes, or manual inspection. Verify the actual artifact, not only the command's exit code.
 
 ### 6. Handoff
 
-交付变更摘要、验证结果、外部副作用、限制和后续建议。若需要用户操作，给出唯一明确的下一步。
+Deliver a summary of the changes, verification results, external effects, limitations, and next steps. If the user must act, provide one clear next action.
 
-## 变更分级
+## Change Levels
 
-- 低风险：文档、小范围纯函数修改、只读分析。执行后做快速核对。
-- 中风险：跨文件逻辑变更、依赖升级、配置修改。需要完整测试和 diff 检查。
-- 高风险：删除数据、权限变化、发布、数据库迁移、外部发送。执行前确认精确目标，执行后保留证据和回滚路径。
+- Low risk: documentation, small pure-function changes, and read-only analysis. Perform a quick targeted check afterward.
+- Medium risk: cross-file logic changes, dependency upgrades, and configuration changes. Run the complete relevant checks and review the diff.
+- High risk: data deletion, permission changes, releases, database migrations, and external communications. Confirm the exact target before acting and preserve evidence and a rollback path afterward.
