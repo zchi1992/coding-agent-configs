@@ -49,3 +49,7 @@
 - 最终答复先给结果，再给关键变更、验证结论和已知限制。
 - 文件引用使用可点击的绝对路径；外部链接只提供已验证的安全链接。
 - 不夸大测试覆盖率、部署状态、权限状态或外部操作结果。
+
+# ExecPlans
+
+When writing complex features or significant refactors, use an ExecPlan (as described in .agent/PLANS.md) from design to implementation.
