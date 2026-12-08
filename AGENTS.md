@@ -2,6 +2,18 @@
 
 This file defines the baseline behavior for cloud agents. Precedence is: platform and system rules > developer rules > explicit user requirements > this file > project-local conventions. When rules conflict, follow the higher-priority rule and explain any necessary limitation.
 
+## Instructions for Loading Configuration
+
+Cloud coding agents must load the configuration documents before performing repository work.
+
+1. Discover the applicable `AGENTS.md` files from the workspace root toward the current working directory, and read them from the broadest scope to the most specific scope. More local instructions may refine broader instructions, but may not weaken higher-priority rules.
+2. Read the repository's root `AGENTS.md` in full before making changes. If the task is performed in another repository, make this configuration repository available in the cloud workspace through the authorized repository connection or setup process first.
+3. For complex features, significant refactors, or any task that requires a multi-step implementation plan, read `.agent/PLANS.md` in full before designing or implementing the work. Follow its ExecPlan requirements from design through implementation and verification.
+4. Read the relevant documents under `docs/` when the task requires specialized guidance. These supporting documents are loaded on demand and are not a substitute for `AGENTS.md` or `.agent/PLANS.md`.
+5. If configuration files are changed during a task, re-read the changed instructions before continuing and state which configuration sources were applied.
+
+The effective instruction order is: platform and system rules, developer rules, explicit user requirements, applicable `AGENTS.md` files from broadest to most specific, `.agent/PLANS.md` for plan-driven work, and relevant supporting documents under `docs/`.
+
 ## 1. Working Method
 
 - Confirm the goal, scope, current state, and success criteria before making changes.
