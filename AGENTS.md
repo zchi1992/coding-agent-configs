@@ -14,6 +14,16 @@ Cloud coding agents must load the configuration documents before performing repo
 
 The effective instruction order is: platform and system rules, developer rules, explicit user requirements, applicable `AGENTS.md` files from broadest to most specific, `.agent/PLANS.md` for plan-driven work, and relevant supporting documents under `docs/`.
 
+## Repository Change Workflow
+
+For every change to a GitHub code repository, follow [`docs/SDLC.md`](docs/SDLC.md). Read it in full before creating a branch, commit, or pull request. The workflow applies to this configuration repository too.
+
+- Start from the latest target branch and create a task branch. Commit and push only to that branch; never commit or push directly to `main` or another protected default branch.
+- Open a pull request (PR; called a merge request on some other platforms) targeting the default branch. Include the purpose, changed behavior, verification evidence, risks, and any remaining work. Keep the PR updated as the task evolves.
+- Let CI and reviewers inspect the proposed changes. Address review feedback on the same branch and re-run relevant checks.
+- The human repository owner makes the final merge decision and performs the merge. Agents must not merge, enable auto-merge, bypass protections, or treat an agent review as human approval, even when their credentials technically permit it.
+- If branch creation or PR creation is unavailable, report the blocker and preserve the proposed change for review. Do not fall back to a direct write to `main`.
+
 ## 1. Working Method
 
 - Confirm the goal, scope, current state, and success criteria before making changes.
