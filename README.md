@@ -13,13 +13,16 @@ Global configuration documents for cloud agents.
 - [`docs/QUALITY.md`](docs/QUALITY.md): testing, review, maintainability, and delivery gates.
 - [`docs/GITHUB_ACTIONS.md`](docs/GITHUB_ACTIONS.md): workflow inventory, shared bot template, setup and adoption policy.
 - [`docs/SDLC.md`](docs/SDLC.md): branch, PR, CI, review, and human merge policy.
+- [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md): how to install the central instructions and skills into a target project.
 - [`templates/PLAN.md`](templates/PLAN.md): a reusable task-plan template.
 
 ## Usage
 
 Use this repository as the global reference configuration for cloud agents. Project-local `AGENTS.md` files, user instructions, and platform rules may add stricter requirements but must not weaken higher-priority safety rules.
 
-At the start of a task, read `AGENTS.md`. Read `.agent/PLANS.md` before complex features or significant refactors. Read `docs/SDLC.md` before changing a GitHub repository and other documents in `docs/` when the task requires them. This repository must be made available to the agent through an authorized cloud setup or copied project instructions; merely granting GitHub access does not automatically load its files.
+To use this configuration in another project, run `scripts/install-agent-config.sh` from the target project as described in [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md). The installer copies the managed instructions, documents, templates, and `.agents/skills/` into the target project so Codex can discover them locally. Merely granting GitHub access does not automatically load this repository.
+
+At the start of a task, read `AGENTS.md`. Read `.agent/PLANS.md` before complex features or significant refactors. Read `docs/SDLC.md` before changing a GitHub repository and other documents in `docs/` when the task requires them.
 
 ## Design Principles
 
