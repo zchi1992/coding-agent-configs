@@ -14,6 +14,8 @@ Cloud coding agents must load the configuration documents before performing repo
 
 The effective instruction order is: platform and system rules, developer rules, explicit user requirements, applicable `AGENTS.md` files from broadest to most specific, `.agent/PLANS.md` for plan-driven work, and relevant supporting documents under `docs/`.
 
+When integrating this configuration into another project, run `bash scripts/install-agent-config.sh` from the target project as described in `docs/CONFIGURATION.md`. The installer copies the managed configuration and all available `.agents/skills/` into the target project. It refuses to overwrite existing managed files unless `--force` is explicitly provided.
+
 ## Repository Change Workflow
 
 For every change to a GitHub code repository, follow [`docs/SDLC.md`](docs/SDLC.md). Read it in full before creating a branch, commit, or pull request. The workflow applies to this configuration repository too.
