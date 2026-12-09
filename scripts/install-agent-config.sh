@@ -38,6 +38,7 @@ case "${1:-}" in
 esac
 
 if [[ -n "${TARGET_ROOT:-}" ]]; then
+  mkdir -p "$TARGET_ROOT"
   TARGET_ROOT="$(cd "$TARGET_ROOT" && pwd -P)"
 elif TARGET_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"; then
   :
