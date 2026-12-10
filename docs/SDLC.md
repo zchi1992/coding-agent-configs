@@ -42,6 +42,3 @@ Configure GitHub rules or branch protection for the default branch where the acc
 
 GitHub cannot treat a PR author as an independent reviewer of the same PR. A reviewer agent may provide useful comments, but it does not satisfy a required human approval. On a personal private repository, some rule features may require a paid plan; verify the current GitHub plan and settings before relying on enforcement. Until protection is active, this document is an instruction to agents, not a technical guarantee. Review GitHub's branch rules after enabling them by attempting a harmless test PR, not by testing a direct push to `main`.
 
-## 9. GitHub Actions Management
-
-Follow [GITHUB_ACTIONS.md](GITHUB_ACTIONS.md) for workflow inventories, shared-template adoption, credential prerequisites and validation. Each project keeps its executable workflows and project-specific test commands locally. Update workflow documentation in the same PR as behavior changes. Shared updates propagate through reviewed adoption PRs; human merge remains the final gate.

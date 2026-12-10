@@ -7,10 +7,7 @@ Each adopting repository owns its executable files under `.github/workflows/`
 and a local workflow inventory. Reading global agent instructions does not
 install or activate GitHub Actions.
 
-The initial bot template was imported unchanged from
-`zchi1992/macro-data-collection` at commit
-`d5b7236e8ecae2a1f00a8efa0ba2caef1ee12d60`.
-The canonical template is now
+The canonical bot template is
 [`templates/github-workflows/bot-pull-request.yml`](../templates/github-workflows/bot-pull-request.yml).
 This is a manually adopted template, not a GitHub organization template or a
 cross-repository runtime dependency. Changes are propagated through separate
@@ -24,10 +21,10 @@ Until those PRs merge, existing default-branch workflows remain authoritative.
 | `.github/workflows/ci.yml` | Push and PR | Check commit whitespace, parse installed/template workflow YAML, validate local Markdown file links and bot-template parity | Read-only GITHUB_TOKEN |
 | `.github/workflows/bot-pull-request.yml` | Manual dispatch on main | Open or locate a PR from an existing same-repository task branch to main | Repository-scoped GitHub App token |
 
-CI deliberately uses documentation/configuration checks for this repository.
-The source project's Python 3.13, PostgreSQL, migration and test steps belong to
-that project's CI. Python repositories must define checks against their own
-committed dependency manifest, lockfile and actual test commands.
+CI checks documentation and configuration in this repository. Application
+repositories should define checks against their own dependency manifest,
+lockfile and test commands. Prefer Python for checks that can be implemented
+in Python; keep check scripts readable and call them from the workflow.
 
 ## Bot PR prerequisites and operation
 
@@ -82,8 +79,8 @@ Actions schema. The local link check validates Markdown file destinations,
 not external URLs or heading anchors. The parity check prevents this
 repository's installed bot workflow from drifting from its template.
 
-Repository rules should require the appropriate CI job (`validate` here,
-`test` in macro-data-collection) and eligible human review where supported.
+Repository rules should require the appropriate CI job (`validate` here)
+and eligible human review where supported.
 Verify the actual check names from a completed run before configuring them.
 Repository settings and secrets are managed separately; committing these files
 does not prove that protections or credentials are configured.
