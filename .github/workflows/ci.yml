@@ -14,8 +14,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Check whitespace
-        run: git show --format= --check HEAD
+        run: git diff --check HEAD^ HEAD
       - name: Parse workflow YAML
         run: ruby -ryaml -e 'Dir[".github/workflows/*.{yml,yaml}", "templates/github-workflows/*.{yml,yaml}"].each { |path| YAML.parse_file(path); puts path }'
       - name: Check documentation links and bot workflow template
