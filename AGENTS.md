@@ -90,3 +90,7 @@ When writing complex features or significant refactors, use an ExecPlan (as desc
 - The skill must create an isolated worktree for the planned implementation, and all development changes must be made inside that worktree and its associated task branch.
 - Simple tasks may omit `using-git-worktrees`, but agents must still create a new branch and make all changes on that branch.
 - Agents must never modify `main` directly.
+
+## 10. GitHub Actions
+
+For workflow changes or repository onboarding, read [docs/GITHUB_ACTIONS.md](docs/GITHUB_ACTIONS.md). Keep shared policy and templates in this configuration repository; keep executable workflows and project-specific checks in each target repository. Update the target's workflow inventory with changes to triggers, checks, permissions or template revisions. Global instructions alone do not install workflows or configure GitHub settings.

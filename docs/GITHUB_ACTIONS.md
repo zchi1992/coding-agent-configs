@@ -1,0 +1,94 @@
+# GitHub Actions and SDLC
+
+## Ownership and source of truth
+
+This repository owns the shared SDLC policy and portable workflow templates.
+Each adopting repository owns its executable files under `.github/workflows/`
+and a local workflow inventory. Reading global agent instructions does not
+install or activate GitHub Actions.
+
+The initial bot template was imported unchanged from
+`zchi1992/macro-data-collection` at commit
+`d5b7236e8ecae2a1f00a8efa0ba2caef1ee12d60`.
+The canonical template is now
+[`templates/github-workflows/bot-pull-request.yml`](../templates/github-workflows/bot-pull-request.yml).
+This is a manually adopted template, not a GitHub organization template or a
+cross-repository runtime dependency. Changes are propagated through separate
+reviewed PRs; consumers record the adopted revision in their local inventory.
+Until those PRs merge, existing default-branch workflows remain authoritative.
+
+## Workflow inventory for this repository
+
+| File | Trigger | Purpose | Credentials |
+| --- | --- | --- | --- |
+| `.github/workflows/ci.yml` | Push and PR | Check commit whitespace, parse installed/template workflow YAML, validate local Markdown file links and bot-template parity | Read-only GITHUB_TOKEN |
+| `.github/workflows/bot-pull-request.yml` | Manual dispatch on main | Open or locate a PR from an existing same-repository task branch to main | Repository-scoped GitHub App token |
+
+CI deliberately uses documentation/configuration checks for this repository.
+The source project's Python 3.13, PostgreSQL, migration and test steps belong to
+that project's CI. Python repositories must define checks against their own
+committed dependency manifest, lockfile and actual test commands.
+
+## Bot PR prerequisites and operation
+
+For every adopting repository:
+
+1. Install the `zchi1992-agent` GitHub App with Contents: read and Pull requests:
+   write access to that repository.
+2. Create the `bot-pull-request` environment and configure its deployment branch
+   policy for `main`. Configure approval rules according to the owner's policy.
+3. Configure `AGENT_APP_CLIENT_ID` as an Actions variable and
+   `AGENT_APP_PRIVATE_KEY` as an Actions secret available to that environment.
+   Never store the key in Git or copy secret values between documentation files.
+4. Merge the workflow PR through human review. The dispatch entry point must
+   exist on the default branch before normal manual operation.
+5. Push a task branch, then run:
+   `gh workflow run bot-pull-request.yml --ref main -f head=TASK_BRANCH -f title="PR title" -f body="Purpose and verification"`.
+   Run this from the target repository or pass `--repo OWNER/REPO`.
+6. Inspect the Actions run and resulting PR. The workflow verifies the App slug,
+   rejects invalid branches/empty titles, and returns an existing open PR for
+   the same head/base pair. It does not update that existing PR's title/body.
+
+The workflow performs no checkout and executes no task-branch code with the
+App token. Its GITHUB_TOKEN has no granted permissions. It does not merge,
+approve, deploy, or enforce repository branch protection.
+CI requires no App credentials. A missing App installation, variable, secret,
+or environment approval can block bot PR creation independently of CI.
+
+## Adoption and updates
+
+- Read the target project's `AGENTS.md` and workflow inventory before editing.
+- Copy the bot template to `.github/workflows/bot-pull-request.yml` through a
+  task branch and PR. This template targets `main` and the `zchi1992-agent`
+  App; review all branch and identity checks if adapting it elsewhere.
+- Add a project-appropriate `ci.yml`; never claim skipped or absent application
+  tests have passed.
+- Keep the project's `AGENTS.md` short: link its workflow inventory and require
+  agents to update that inventory when triggers, checks or permissions change.
+- Record workflow purpose, triggers, exact checks, credential names, required
+  repository settings, template provenance and local deviations.
+- Validate YAML syntax and embedded scripts, inspect permissions and input
+  handling, then inspect actual Actions results after opening the PR.
+- New shared-template versions require explicit adoption PRs. No automatic
+  default-branch overwrite or automatic merge is part of this policy.
+- When duplication becomes costly, extract stable jobs into reusable workflows
+  with `workflow_call`, pin callers to reviewed commit SHAs, and keep triggers
+  and repository-specific settings local.
+
+## Validation and enforcement boundaries
+
+YAML parsing checks syntax only; it does not validate the complete GitHub
+Actions schema. The local link check validates Markdown file destinations,
+not external URLs or heading anchors. The parity check prevents this
+repository's installed bot workflow from drifting from its template.
+
+Repository rules should require the appropriate CI job (`validate` here,
+`test` in macro-data-collection) and eligible human review where supported.
+Verify the actual check names from a completed run before configuring them.
+Repository settings and secrets are managed separately; committing these files
+does not prove that protections or credentials are configured.
+
+Rollback is a reviewed PR reverting the workflow/template change. Existing
+consumer copies remain on their adopted version until separately updated.
+
+Reference: [GitHub workflow reuse documentation](https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations).

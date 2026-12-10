@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check whitespace
+        run: git show --format= --check HEAD
+      - name: Parse workflow YAML
+        run: ruby -ryaml -e 'Dir[".github/workflows/*.{yml,yaml}", "templates/github-workflows/*.{yml,yaml}"].each { |path| YAML.parse_file(path); puts path }'
+      - name: Check documentation links and bot workflow template
+        run: python3 scripts/check_sdlc_docs.py
