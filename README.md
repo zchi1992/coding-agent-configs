@@ -14,17 +14,12 @@ Global configuration documents for cloud agents.
 - [`docs/GITHUB_ACTIONS.md`](docs/GITHUB_ACTIONS.md): workflow inventory, shared bot template, setup and adoption policy.
 - [`docs/SDLC.md`](docs/SDLC.md): branch, PR, CI, review, and human merge policy.
 - [`templates/PLAN.md`](templates/PLAN.md): a reusable task-plan template.
-- [`docs/PROJECT_INITIALIZATION.md`](docs/PROJECT_INITIALIZATION.md): first-use setup, skill installation, project overrides, and consistency checks.
-
-## Skills
-
-- [`initialize-project`](.agents/skills/initialize-project/SKILL.md): use when onboarding a project to the shared configuration or reconciling project-specific overrides. Includes a standalone integration procedure; no installer is required.
 
 ## Usage
 
 Use this repository as the global reference configuration for cloud agents. Explicit project requirements may override central defaults when their scope and rationale are documented and the active rules remain consistent. Platform instructions and explicit user authorization still govern.
 
-For a new project, follow [project initialization](docs/PROJECT_INITIALIZATION.md). If the skill is already installed, invoke `$initialize-project`; otherwise give the agent the documented clone-and-read entry instruction first.
+For project setup, use the self-contained [`initialize-project` skill](.agents/skills/initialize-project/SKILL.md). On first use, tell the agent to clone this repository's current `main` into a temporary directory, read `.agents/skills/initialize-project/SKILL.md`, and execute it for the target project. To make it discoverable, copy the skill directory to the target's `.agents/skills/` or the runtime's supported user skill directory, then start a new session if needed. Once available, invoke `$initialize-project`. It integrates the shared configuration, preserves explicit project overrides, and checks consistency.
 
 At the start of a task, read `AGENTS.md`. Read `.agent/PLANS.md` before complex features or significant refactors. Read `docs/SDLC.md` before changing a GitHub repository and other documents in `docs/` when the task requires them. This repository must be made available to the agent through an authorized cloud setup or copied project instructions; merely granting GitHub access does not automatically load its files.
 

@@ -14,8 +14,6 @@ Cloud coding agents must load the configuration documents before performing repo
 
 Load applicable `AGENTS.md` files from broadest to most specific according to the host's scope rules. Read `.agent/PLANS.md` for plan-driven work and relevant supporting documents under `docs/`. Loading order does not make supporting documents higher-priority instructions. In integrated projects, apply documented project overrides to the central defaults consistently across these files.
 
-For project initialization or an explicit configuration refresh, use the `initialize-project` skill under `.agents/skills/initialize-project/`. See [docs/PROJECT_INITIALIZATION.md](docs/PROJECT_INITIALIZATION.md) for the first-use entry point when the skill is not yet installed. Preserve existing project instructions and produce a consistency report with any unresolved dependencies.
-
 ## Repository Change Workflow
 
 For every change to a GitHub code repository, follow [`docs/SDLC.md`](docs/SDLC.md). Read it in full before creating a branch, commit, or pull request. The workflow applies to this configuration repository too.
