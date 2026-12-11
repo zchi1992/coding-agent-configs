@@ -70,6 +70,10 @@ permissions. It does not merge, approve, deploy, or enforce repository branch
 protection. The `ci` workflow compares a newly created branch with its merge
 base on `main`, so existing whitespace elsewhere in the repository cannot
 block the first push.
+
+The `agent/` branch rule is an instruction to agents and a filter on automatic
+PR creation. It does not prevent a user or token from pushing another branch
+name; enforce branch creation restrictions with repository rules if required.
 CI requires no App credentials. A missing App installation, variable, secret,
 or environment approval can block bot PR creation independently of CI.
 
