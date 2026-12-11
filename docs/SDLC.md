@@ -18,7 +18,7 @@ Run checks relevant to the change: tests, linting, type checks, builds, document
 
 ## 4. Pull Request and Review
 
-Create a PR from the task branch to the default branch only through the repository's bot GitHub Actions workflow. On repositories with automatic creation, wait for successful push CI to trigger it; otherwise manually dispatch that workflow. Never run `gh pr create` or call a PR creation API directly. If the workflow cannot run, report the blocker and preserve the branch. Use the repository PR template to explain the user outcome, implementation, validation evidence, risks, rollback considerations, and any open questions. Mark the PR as draft while work or validation remains; mark it ready when the agent believes it is reviewable. Do not claim that a draft or an opened PR has been merged.
+Create a PR from the task branch to the default branch by dispatching the repository's bot GitHub Actions workflow. Never run `gh pr create` or call a PR creation API directly. If the workflow cannot run, report the blocker and preserve the branch. Use the repository PR template to explain the user outcome, implementation, validation evidence, risks, rollback considerations, and any open questions. Mark the PR as draft while work or validation remains; mark it ready when the agent believes it is reviewable. Do not claim that a draft or an opened PR has been merged.
 
 Wait for required CI checks and human review. Address comments with new commits on the task branch and update the PR description when the scope or evidence changes. After changes that invalidate earlier approval or checks, request fresh review as required by repository rules.
 
