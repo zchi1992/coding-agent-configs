@@ -22,7 +22,7 @@ jobs:
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             if [[ "$BEFORE_SHA" =~ ^0+$ ]]; then
-              git diff --check "$(git hash-object -t tree /dev/null)" HEAD
+              git diff --check "$(git merge-base "origin/${{ github.event.repository.default_branch }}" HEAD)" HEAD
             else
               git diff --check "$BEFORE_SHA" HEAD
             fi

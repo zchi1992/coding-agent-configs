@@ -24,7 +24,7 @@ which GitHub uses automatically for pull requests in this repository.
 | File | Trigger | Purpose | Credentials |
 | --- | --- | --- | --- |
 | `.github/workflows/ci.yml` | Push and PR | Check commit whitespace, parse installed/template workflow YAML, validate local Markdown file links and template parity | Read-only GITHUB_TOKEN |
-| `.github/workflows/bot-pull-request.yml` | Manual dispatch on main | Open or locate a PR from an existing same-repository task branch to main | Repository-scoped GitHub App token |
+| `.github/workflows/bot-pull-request.yml` | Manual dispatch on main | Open or locate a PR from an existing same-repository `agent/` branch to main | Repository-scoped GitHub App token |
 
 CI checks documentation and configuration in this repository. Application
 repositories should define checks against their own dependency manifest,
@@ -53,16 +53,33 @@ For every adopting repository:
    contents into documentation.
 4. Merge the workflow PR through human review. The dispatch entry point must
    exist on the default branch before normal manual operation.
-5. Push a task branch, then run:
-   `gh workflow run bot-pull-request.yml --ref main -f head=TASK_BRANCH -f title="PR title" -f body="Purpose and verification"`.
-   Run this from the target repository or pass `--repo OWNER/REPO`.
+5. Create and push an `agent/<task-description>` branch, then dispatch the
+   GitHub Actions workflow from `main` with a complete title and description:
+   `gh workflow run bot-pull-request.yml --ref main -f head=agent/TASK -f title="PR title" -f body="Purpose and verification"`.
+   Run this from the target repository or pass `--repo OWNER/REPO`. Do not use
+   `gh pr create` or a direct PR creation API call.
 6. Inspect the Actions run and resulting PR. The workflow verifies the App slug,
    rejects invalid branches/empty titles, and returns an existing open PR for
    the same head/base pair. It does not update that existing PR's title/body.
 
-The workflow performs no checkout and executes no task-branch code with the
-App token. Its GITHUB_TOKEN has no granted permissions. It does not merge,
-approve, deploy, or enforce repository branch protection.
+The workflow runs from the default branch, performs no checkout, and executes
+no task-branch code with the App token. Its GITHUB_TOKEN has no granted
+permissions. It does not merge, approve, deploy, or enforce repository branch
+protection. The `ci` workflow compares a newly created branch with its merge
+base on `main`, so existing whitespace elsewhere in the repository cannot
+block the first push.
+
+The `agent/` branch rule is an instruction to agents and a validation rule in
+the bot workflow. It does not prevent a user or token from pushing another
+branch name or a human from creating a PR directly.
+
+The App token creates the PR as `zchi1992-agent`; it does not push the branch or
+change existing commit authors. GitHub attributes commits to their recorded
+author and committer, independently of the PR author. When agents and humans
+push with the same account, GitHub cannot reliably distinguish their branch
+creations for a server-side naming rule. Separate automation credentials and
+repository rules are needed to enforce that distinction at push time.
+
 CI requires no App credentials. A missing App installation, variable, secret,
 or environment approval can block bot PR creation independently of CI.
 
