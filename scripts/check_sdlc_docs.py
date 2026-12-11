@@ -1,4 +1,4 @@
-"""Validate local Markdown links and bot workflow/template parity."""
+"""Validate local Markdown links and GitHub template parity."""
 
 from pathlib import Path
 import re
@@ -24,9 +24,17 @@ def check_local_markdown_links(root: Path) -> list[str]:
 
 def check_bot_workflow_template(root: Path) -> list[str]:
     installed = root / ".github/workflows/bot-pull-request.yml"
-    template = root / "templates/github-workflows/bot-pull-request.yml"
+    template = root / "templates/github/bot-pull-request.yml"
     if installed.read_bytes() != template.read_bytes():
         return ["Installed bot workflow differs from the canonical template."]
+    return []
+
+
+def check_pull_request_template(root: Path) -> list[str]:
+    installed = root / ".github/PULL_REQUEST_TEMPLATE.md"
+    template = root / "templates/github/PULL_REQUEST.md"
+    if installed.read_bytes() != template.read_bytes():
+        return ["Installed pull request template differs from the reusable copy."]
     return []
 
 
@@ -34,10 +42,11 @@ def main() -> int:
     root = Path(__file__).resolve().parents[1]
     errors = check_local_markdown_links(root)
     errors.extend(check_bot_workflow_template(root))
+    errors.extend(check_pull_request_template(root))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("Local Markdown file links and bot workflow template are valid.")
+    print("Local Markdown file links and GitHub templates are valid.")
     return 0
 
 

@@ -12,7 +12,7 @@ def main() -> int:
         path
         for directory in (
             root / ".github/workflows",
-            root / "templates/github-workflows",
+            root / "templates/github",
         )
         for pattern in ("*.yml", "*.yaml")
         for path in directory.glob(pattern)
