@@ -11,6 +11,7 @@ Global configuration documents for cloud agents.
 - [`docs/TOOLING.md`](docs/TOOLING.md): tool selection, parallelization, and evidence requirements.
 - [`docs/SECURITY.md`](docs/SECURITY.md): secrets, permissions, external side effects, and sensitive data.
 - [`docs/QUALITY.md`](docs/QUALITY.md): testing, review, maintainability, and delivery gates.
+- [`docs/GITHUB_ACTIONS.md`](docs/GITHUB_ACTIONS.md): workflow inventory, shared bot template, setup and adoption policy.
 - [`docs/SDLC.md`](docs/SDLC.md): branch, PR, CI, review, and human merge policy.
 - [`templates/PLAN.md`](templates/PLAN.md): a reusable task-plan template.
 
