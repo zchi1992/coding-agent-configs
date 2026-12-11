@@ -12,7 +12,7 @@ An agent starting a project can read one explicitly supplied skill, integrate th
 - [x] (2026-12-11) Create an isolated worktree and run a baseline agent scenario.
 - [x] (2026-12-11) Write the skill, integration reference, and first-use documentation.
 - [x] (2026-12-11) Run application scenarios and repository checks; resolve findings.
-- [ ] Commit on a feature branch and open a PR for human merge.
+- [x] (2026-12-11) Publish feature/initialize-project-skill and open PR #6 through the zchi1992-agent bot for human merge.
 
 ## Surprises & Discoveries
 
@@ -46,7 +46,7 @@ All repository changes remain on the feature branch. The skill prescribes a comp
 
 The skill, integration procedure, and bootstrap documentation are implemented. The existing repository checks, skill metadata validation, standalone package-copy check, and bootstrap shell syntax check pass. Independent review identified a legacy checkout requirement in AGENTS.md; the requirement now explicitly permits offline work from integrated local copies, and the reviewer confirmed the fix.
 
-An application agent integrated a real temporary fixture, preserving Chinese user documents and a colliding skill byte-for-byte, and retaining customized planning requirements. Its repeated comparison of 20 files proposed zero edits. The main agent reran link, YAML, whitespace, and preservation checks and completed the report after interrupting the long-running test. The fixture's unittest discovery found zero tests (reported exit 5); no application coverage or live runtime-discovery success is claimed. A simulated missing worktree dependency was correctly reported as blocking complex planned work. These checks are bounded evidence, not a claim of fully autonomous success in every runtime. Remote PR handoff remains pending.
+An application agent integrated a real temporary fixture, preserving Chinese user documents and a colliding skill byte-for-byte, and retaining customized planning requirements. Its repeated comparison of 20 files proposed zero edits. The main agent reran link, YAML, whitespace, and preservation checks and completed the report after interrupting the long-running test. The fixture's unittest discovery found zero tests (reported exit 5); no application coverage or live runtime-discovery success is claimed. A simulated missing worktree dependency was correctly reported as blocking complex planned work. These checks are bounded evidence, not a claim of fully autonomous success in every runtime. PR #6 is open at https://github.com/zchi1992/coding-agent-configs/pull/6, authored by the zchi1992-agent bot. CI passed on the implementation commit; the plan-completion update is documentation only. No merge was performed.
 
 ## Artifacts and Notes
 
