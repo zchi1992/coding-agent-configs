@@ -34,9 +34,18 @@ For every adopting repository:
    write access to that repository.
 2. Create the `bot-pull-request` environment and configure its deployment branch
    policy for `main`. Configure approval rules according to the owner's policy.
-3. Configure `AGENT_APP_CLIENT_ID` as an Actions variable and
-   `AGENT_APP_PRIVATE_KEY` as an Actions secret available to that environment.
-   Never store the key in Git or copy secret values between documentation files.
+3. In the adopting repository, open **Settings → Environments → bot-pull-request**.
+   Under **Environment variables**, add `AGENT_APP_CLIENT_ID` with the GitHub
+   App's Client ID. Under **Environment secrets**, add
+   `AGENT_APP_PRIVATE_KEY` with the full contents of the App's PEM private
+   key. The workflow reads these names through `vars` and `secrets` in the
+   `bot-pull-request` environment; configure each adopting repository.
+   Find the Client ID under **Personal settings → Developer settings → GitHub
+   Apps → zchi1992-agent → Edit** (use the Client ID, not the App ID).
+   Manage private keys on that App's **Credentials → Key pairs** page. GitHub
+   only provides the private key when it is generated; use an existing securely
+   stored key or generate a new one. Never store the key in Git or copy its
+   contents into documentation.
 4. Merge the workflow PR through human review. The dispatch entry point must
    exist on the default branch before normal manual operation.
 5. Push a task branch, then run:
