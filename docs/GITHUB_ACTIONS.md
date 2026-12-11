@@ -74,6 +74,14 @@ block the first push.
 The `agent/` branch rule is an instruction to agents and a filter on automatic
 PR creation. It does not prevent a user or token from pushing another branch
 name; enforce branch creation restrictions with repository rules if required.
+
+The App token creates the PR as `zchi1992-agent`; it does not push the branch or
+change existing commit authors. GitHub attributes commits to their recorded
+author and committer, independently of the PR author. When agents and humans
+push with the same account, GitHub cannot reliably distinguish their branch
+creations for a server-side naming rule. Separate automation credentials and
+repository rules are needed to enforce that distinction at push time.
+
 CI requires no App credentials. A missing App installation, variable, secret,
 or environment approval can block bot PR creation independently of CI.
 
