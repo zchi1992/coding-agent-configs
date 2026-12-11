@@ -14,9 +14,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0
       - name: Check whitespace
-        run: git diff --check HEAD^ HEAD
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            if [[ "$BEFORE_SHA" =~ ^0+$ ]]; then
+              git diff --check "$(git hash-object -t tree /dev/null)" HEAD
+            else
+              git diff --check "$BEFORE_SHA" HEAD
+            fi
+          else
+            git diff --check HEAD^ HEAD
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
