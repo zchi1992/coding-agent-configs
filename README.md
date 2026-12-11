@@ -14,6 +14,8 @@ Global configuration documents for cloud agents.
 - [`docs/GITHUB_ACTIONS.md`](docs/GITHUB_ACTIONS.md): workflow inventory, shared bot template, setup and adoption policy.
 - [`docs/SDLC.md`](docs/SDLC.md): branch, PR, CI, review, and human merge policy.
 - [`templates/PLAN.md`](templates/PLAN.md): a reusable task-plan template.
+- [`templates/github/bot-pull-request.yml`](templates/github/bot-pull-request.yml): the shared bot workflow template.
+- [`templates/github/PULL_REQUEST.md`](templates/github/PULL_REQUEST.md): a reusable copy of this repository's pull request template.
 
 ## Usage
 

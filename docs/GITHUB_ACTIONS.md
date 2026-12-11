@@ -8,17 +8,22 @@ and a local workflow inventory. Reading global agent instructions does not
 install or activate GitHub Actions.
 
 The canonical bot template is
-[`templates/github-workflows/bot-pull-request.yml`](../templates/github-workflows/bot-pull-request.yml).
+[`templates/github/bot-pull-request.yml`](../templates/github/bot-pull-request.yml).
 This is a manually adopted template, not a GitHub organization template or a
 cross-repository runtime dependency. Changes are propagated through separate
 reviewed PRs; consumers record the adopted revision in their local inventory.
 Until those PRs merge, existing default-branch workflows remain authoritative.
 
+The reusable pull request template is
+[`templates/github/PULL_REQUEST.md`](../templates/github/PULL_REQUEST.md).
+It is a copy of [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md),
+which GitHub uses automatically for pull requests in this repository.
+
 ## Workflow inventory for this repository
 
 | File | Trigger | Purpose | Credentials |
 | --- | --- | --- | --- |
-| `.github/workflows/ci.yml` | Push and PR | Check commit whitespace, parse installed/template workflow YAML, validate local Markdown file links and bot-template parity | Read-only GITHUB_TOKEN |
+| `.github/workflows/ci.yml` | Push and PR | Check commit whitespace, parse installed/template workflow YAML, validate local Markdown file links and template parity | Read-only GITHUB_TOKEN |
 | `.github/workflows/bot-pull-request.yml` | Manual dispatch on main | Open or locate a PR from an existing same-repository task branch to main | Repository-scoped GitHub App token |
 
 CI checks documentation and configuration in this repository. Application
@@ -85,8 +90,9 @@ or environment approval can block bot PR creation independently of CI.
 
 YAML parsing checks syntax only; it does not validate the complete GitHub
 Actions schema. The local link check validates Markdown file destinations,
-not external URLs or heading anchors. The parity check prevents this
-repository's installed bot workflow from drifting from its template.
+not external URLs or heading anchors. The parity checks prevent this
+repository's installed bot workflow and pull request template from drifting
+from their reusable copies.
 
 Repository rules should require the appropriate CI job (`validate` here)
 and eligible human review where supported.
