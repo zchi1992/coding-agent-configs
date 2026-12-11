@@ -1,18 +1,20 @@
 # Global Agent Instructions
 
-This file defines the baseline behavior for cloud agents. Precedence is: platform and system rules > developer rules > explicit user requirements > this file > project-local conventions. When rules conflict, follow the higher-priority rule and explain any necessary limitation.
+This file defines the baseline behavior for cloud agents. Follow the host's instruction hierarchy: platform and system rules, developer rules, and explicit user requirements take precedence over repository configuration. When integrating this baseline into another project, explicit project requirements may override central defaults. Record each override, its scope, and its rationale, and reconcile the active documents so they describe one effective rule. Overrides do not grant additional permissions or override higher-priority instructions. Use central defaults where no project override applies.
 
 ## Instructions for Loading Configuration
 
 Cloud coding agents must load the configuration documents before performing repository work.
 
 1. Discover the applicable `AGENTS.md` files from the workspace root toward the current working directory, and read them from the broadest scope to the most specific scope. More local instructions may refine broader instructions, but may not weaken higher-priority rules.
-2. Read the repository's root `AGENTS.md` in full before making changes. If the task is performed in another repository, make this configuration repository available in the cloud workspace through the authorized repository connection or setup process first.
+2. Read the repository's root `AGENTS.md` in full before making changes. In a project with integrated configuration, use the project's installed local copies. Obtain this configuration repository through the authorized setup process only for initial integration or an explicit refresh; ordinary project work does not require its checkout or network access.
 3. For complex features, significant refactors, or any task that requires a multi-step implementation plan, read `.agent/PLANS.md` in full before designing or implementing the work. Follow its ExecPlan requirements from design through implementation and verification.
 4. Read the relevant documents under `docs/` when the task requires specialized guidance. These supporting documents are loaded on demand and are not a substitute for `AGENTS.md` or `.agent/PLANS.md`.
 5. If configuration files are changed during a task, re-read the changed instructions before continuing and state which configuration sources were applied.
 
-The effective instruction order is: platform and system rules, developer rules, explicit user requirements, applicable `AGENTS.md` files from broadest to most specific, `.agent/PLANS.md` for plan-driven work, and relevant supporting documents under `docs/`.
+Load applicable `AGENTS.md` files from broadest to most specific according to the host's scope rules. Read `.agent/PLANS.md` for plan-driven work and relevant supporting documents under `docs/`. Loading order does not make supporting documents higher-priority instructions. In integrated projects, apply documented project overrides to the central defaults consistently across these files.
+
+For project initialization or an explicit configuration refresh, use the `initialize-project` skill under `.agents/skills/initialize-project/`. See [docs/PROJECT_INITIALIZATION.md](docs/PROJECT_INITIALIZATION.md) for the first-use entry point when the skill is not yet installed. Preserve existing project instructions and produce a consistency report with any unresolved dependencies.
 
 ## Repository Change Workflow
 
