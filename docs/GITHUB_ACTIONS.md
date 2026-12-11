@@ -19,7 +19,7 @@ Until those PRs merge, existing default-branch workflows remain authoritative.
 | File | Trigger | Purpose | Credentials |
 | --- | --- | --- | --- |
 | `.github/workflows/ci.yml` | Push and PR | Check commit whitespace, parse installed/template workflow YAML, validate local Markdown file links and bot-template parity | Read-only GITHUB_TOKEN |
-| `.github/workflows/bot-pull-request.yml` | Manual dispatch on main | Open or locate a PR from an existing same-repository task branch to main | Repository-scoped GitHub App token |
+| `.github/workflows/bot-pull-request.yml` | Successful push CI on `agent/**`; manual dispatch on main | Open or locate a PR from an existing same-repository `agent/` branch to main | Repository-scoped GitHub App token |
 
 CI checks documentation and configuration in this repository. Application
 repositories should define checks against their own dependency manifest,
@@ -48,16 +48,28 @@ For every adopting repository:
    contents into documentation.
 4. Merge the workflow PR through human review. The dispatch entry point must
    exist on the default branch before normal manual operation.
-5. Push a task branch, then run:
-   `gh workflow run bot-pull-request.yml --ref main -f head=TASK_BRANCH -f title="PR title" -f body="Purpose and verification"`.
-   Run this from the target repository or pass `--repo OWNER/REPO`.
-6. Inspect the Actions run and resulting PR. The workflow verifies the App slug,
+5. Create and push an `agent/<task-description>` branch. A successful push run
+   of `ci` automatically triggers the bot workflow. It only accepts successful
+   same-repository push runs for `agent/` branches and checks that the successful
+   commit is still the branch tip. The automatic PR starts with a branch-based
+   title and a short CI reference; update its description with the repository PR
+   template before requesting review. If CI fails, fix the branch and push again.
+6. For a manual retry or a repository without automatic triggering, dispatch
+   the GitHub Actions workflow from `main`:
+   `gh workflow run bot-pull-request.yml --ref main -f head=agent/TASK -f title="PR title" -f body="Purpose and verification"`.
+   Run this from the target repository or pass `--repo OWNER/REPO`. Do not use
+   `gh pr create` or a direct PR creation API call.
+7. Inspect the Actions run and resulting PR. The workflow verifies the App slug,
    rejects invalid branches/empty titles, and returns an existing open PR for
    the same head/base pair. It does not update that existing PR's title/body.
 
-The workflow performs no checkout and executes no task-branch code with the
-App token. Its GITHUB_TOKEN has no granted permissions. It does not merge,
-approve, deploy, or enforce repository branch protection.
+Automatic triggering starts only after the workflow is merged into the default
+branch. The workflow runs from that version, performs no checkout, and executes
+no task-branch code with the App token. Its GITHUB_TOKEN has no granted
+permissions. It does not merge, approve, deploy, or enforce repository branch
+protection. The `ci` workflow compares a newly created branch with its merge
+base on `main`, so existing whitespace elsewhere in the repository cannot
+block the first push.
 CI requires no App credentials. A missing App installation, variable, secret,
 or environment approval can block bot PR creation independently of CI.
 

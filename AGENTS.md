@@ -18,8 +18,8 @@ The effective instruction order is: platform and system rules, developer rules, 
 
 For every change to a GitHub code repository, follow [`docs/SDLC.md`](docs/SDLC.md). Read it in full before creating a branch, commit, or pull request. The workflow applies to this configuration repository too.
 
-- Start from the latest target branch and create a task branch. Commit and push only to that branch; never commit or push directly to `main` or another protected default branch.
-- Open a pull request (PR; called a merge request on some other platforms) targeting the default branch. Include the purpose, changed behavior, verification evidence, risks, and any remaining work. Keep the PR updated as the task evolves.
+- Start from the latest target branch and create an `agent/<task-description>` branch. Every branch created by an agent must use the `agent/` prefix. Commit and push only to that branch; never commit or push directly to `main` or another protected default branch.
+- Create pull requests through the repository's bot GitHub Actions workflow, automatically after successful CI when configured or by manually dispatching the workflow. Never use `gh pr create` or a direct API call to create a PR. If the workflow is unavailable, report the blocker. Include the purpose, changed behavior, verification evidence, risks, and any remaining work. Keep the PR updated as the task evolves.
 - Let CI and reviewers inspect the proposed changes. Address review feedback on the same branch and re-run relevant checks.
 - The human repository owner makes the final merge decision and performs the merge. Agents must not merge, enable auto-merge, bypass protections, or treat an agent review as human approval, even when their credentials technically permit it.
 - If branch creation or PR creation is unavailable, report the blocker and preserve the proposed change for review. Do not fall back to a direct write to `main`.
